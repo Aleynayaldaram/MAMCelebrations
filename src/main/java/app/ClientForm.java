@@ -33,7 +33,7 @@ public class ClientForm extends JFrame
 
     public ClientForm() 
     {
-        setTitle("AleMarMag Events - Клиенти");
+        setTitle("MAM Celebrations Events - Клиенти");
         setSize(850, 500);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);

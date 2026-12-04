@@ -10,15 +10,18 @@ import java.sql.Statement;
 
 public class Connect {
 
-        private static final String URL = "jdbc:sqlite:alemarmag.db";
+       private static final String URL = "jdbc:sqlite:mamcelebrations.db";
 
-    public static Connection getConnection() throws SQLException {
+    public static Connection getConnection() throws SQLException
+    {
         return DriverManager.getConnection(URL);
     }
 
-    public static void createTables() {
+    public static void createTables() 
+    {
         try (Connection con = getConnection();
-             Statement st = con.createStatement()) {
+             Statement st = con.createStatement()) 
+        {
 
             st.execute("CREATE TABLE IF NOT EXISTS clients ("
                     + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
@@ -59,7 +62,8 @@ public class Connect {
                     + "service_id INTEGER REFERENCES services(id),"
                     + "PRIMARY KEY (event_id, service_id))");
 
-        } catch (SQLException e) {
+        } catch (SQLException e) 
+        {
             System.out.println("Грешка в базата: " + e.getMessage());
         }
     }
