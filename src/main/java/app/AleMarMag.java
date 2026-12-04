@@ -4,13 +4,12 @@
 
 package app;
 
-/**
- *
- * @author yaley
- */
-public class AleMarMag {
+public class AleMarMag 
+{
 
-    public static void main(String[] args) {
-        System.out.println("Hello World!");
+    public static void main(String[] args)
+    {
+        Connect.createTables();
+        System.out.println("Bazata e gotova!");
     }
 }
