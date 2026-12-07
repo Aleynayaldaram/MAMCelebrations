@@ -38,7 +38,7 @@ public class MainForm extends JFrame
         JButton servicesButton = createButton("Услуги");
 
         clientsButton.addActionListener(e -> new ClientForm().setVisible(true));
-        eventsButton.addActionListener(e -> showSoon());
+        eventsButton.addActionListener(e -> new EventForm().setVisible(true));
         servicesButton.addActionListener(e -> showSoon());
 
         menu.add(clientsButton);
