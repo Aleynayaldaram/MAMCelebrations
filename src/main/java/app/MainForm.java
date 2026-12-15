@@ -39,7 +39,7 @@ public class MainForm extends JFrame
 
         clientsButton.addActionListener(e -> new ClientForm().setVisible(true));
         eventsButton.addActionListener(e -> new EventForm().setVisible(true));
-        servicesButton.addActionListener(e -> showSoon());
+        servicesButton.addActionListener(e -> new ServiceForm().setVisible(true));
 
         menu.add(clientsButton);
         menu.add(eventsButton);

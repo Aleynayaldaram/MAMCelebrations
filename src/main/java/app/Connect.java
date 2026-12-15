@@ -54,9 +54,17 @@ public class Connect {
             st.execute("CREATE TABLE IF NOT EXISTS services ("
                     + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
                     + "name TEXT NOT NULL,"
+                    + "category TEXT,"
                     + "price REAL,"
+                    + "event_type TEXT,"
+                    + "description TEXT,"
+                    + "status TEXT DEFAULT 'Активна',"
                     + "supplier_id INTEGER REFERENCES suppliers(id))");
-
+                    addColumnIfMissing(con, "category", "TEXT");
+                    addColumnIfMissing(con, "event_type", "TEXT");
+                    addColumnIfMissing(con, "description", "TEXT");
+                    addColumnIfMissing(con, "status", "TEXT DEFAULT 'Активна'");
+            
             st.execute("CREATE TABLE IF NOT EXISTS event_services ("
                     + "event_id INTEGER REFERENCES events(id),"
                     + "service_id INTEGER REFERENCES services(id),"
@@ -66,5 +74,26 @@ public class Connect {
         {
             System.out.println("Грешка в базата: " + e.getMessage());
         }
+    }
+        private static void addColumnIfMissing(
+        Connection con, String column, String type)
+        throws SQLException {
+
+    try (Statement st = con.createStatement();
+         java.sql.ResultSet rs =
+                 st.executeQuery("PRAGMA table_info(services)")) {
+
+        while (rs.next()) {
+            if (column.equalsIgnoreCase(rs.getString("name"))) {
+                return;
+            }
+        }
+    }
+
+    try (Statement st = con.createStatement()) {
+        st.execute("ALTER TABLE services ADD COLUMN "
+                + column + " " + type);
+    }
+
     }
 }
